@@ -1422,14 +1422,16 @@ public final class NeptunWhitelist extends Module implements Listener, TabComple
 
                   if (from != null) {
                      pre = from;
+                     final String nodeC = node;
+                     final String preC = pre;
                      items.add(item(Material.GREEN_DYE, node, NamedTextColor.DARK_GREEN, "Geerbt von: " + pre, "Dort aendern, nicht hier"));
                      actions.add(
                         () -> this.viewer
                            .sendMessage(
                               "\u00a78[\u00a7bNCW\u00a78] \u00a77"
-                                 + node
+                                 + nodeC
                                  + " kommt von \u00a7f"
-                                 + pre
+                                 + preC
                                  + "\u00a77. Aendere es dort, dann gilt es automatisch ueberall."
                            )
                      );
@@ -1444,9 +1446,10 @@ public final class NeptunWhitelist extends Module implements Listener, TabComple
                            "Klicken zum Umschalten"
                         )
                      );
+                     final String nodeT = node;
                      actions.add(() -> {
                         if (this.stillAllowed(group)) {
-                           this.plugin.togglePerm(group, node);
+                           this.plugin.togglePerm(group, nodeT);
                            this.openPerms(group, page, fi);
                         }
                      });

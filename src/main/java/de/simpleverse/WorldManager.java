@@ -386,7 +386,10 @@ public final class WorldManager {
 
    public List<String> configuredNames() {
       ConfigurationSection var1 = this.cfg.getConfigurationSection("worlds");
-      return (List<String>)(var1 == null ? List.of() : new ArrayList<>(var1.getKeys(false)));
+      if (var1 == null) {
+         return new ArrayList<String>();
+      }
+      return new ArrayList<String>(var1.getKeys(false));
    }
 
    public boolean isConfigured(String var1) {
